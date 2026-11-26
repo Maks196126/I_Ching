@@ -58,7 +58,10 @@ Page {
                 Label { text: root.selected.image || ""; wrapMode: Text.WordWrap; Layout.fillWidth: true; opacity: .8 }
                 Label { text: appController.strings.reflectionQuestion; font.bold: true }
                 Label { text: root.selected.reflection || ""; wrapMode: Text.WordWrap; Layout.fillWidth: true; opacity: .8 }
-                Button { text: appController.isFavorite(root.selected.id || "") ? appController.strings.inFavorites : appController.strings.addFavorite; onClicked: { appController.toggleFavorite(root.selected.id); text = appController.isFavorite(root.selected.id) ? appController.strings.inFavorites : appController.strings.addFavorite } }
+                Button {
+                    text: appController.favorites.includes(root.selected.id) ? appController.strings.inFavorites : appController.strings.addFavorite
+                    onClicked: appController.toggleFavorite(root.selected.id)
+                }
             }
             ScrollBar.vertical: ScrollBar {}
         }

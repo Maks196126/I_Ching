@@ -1,4 +1,6 @@
 #pragma once
+#include "UserDataStore.h"
+#include "CatalogLoader.h"
 #include <QObject>
 #include <QStringList>
 #include <QVariantList>
@@ -15,18 +17,18 @@ class AppController final : public QObject
     Q_PROPERTY(QVariantMap strings READ strings NOTIFY languageChanged)
 public:
     explicit AppController(QObject *parent = nullptr);
-    QVariantList hexagrams() const { return m_hexagrams; }
-    QVariantList practices() const { return m_practices; }
-    QVariantList journal() const { return m_journal; }
-    QStringList favorites() const { return m_favorites; }
+    QVariantList hexagrams() const { return m_catalog.hexagrams; }
+    QVariantList practices() const { return m_catalog.practices; }
+    QVariantList journal() const { return m_data.journal; }
+    QStringList favorites() const { return m_data.favorites; }
     QVariantMap dailyHexagram() const { return m_dailyHexagram; }
-    QString language() const { return m_language; }
+    QString language() const { return m_data.language; }
     QVariantMap strings() const;
 
     Q_INVOKABLE QVariantMap drawHexagram();
     Q_INVOKABLE bool isFavorite(const QString &id) const;
     Q_INVOKABLE void toggleFavorite(const QString &id);
-    Q_INVOKABLE void addJournalEntry(const QString &title, const QString &text,
+    Q_INVOKABLE bool addJournalEntry(const QString &title, const QString &text,
                                      const QString &hexagramId = {});
     Q_INVOKABLE void removeJournalEntry(int index);
     Q_INVOKABLE void setLanguage(const QString &language);
@@ -38,16 +40,12 @@ signals:
     void storageError(const QString &message);
     void languageChanged();
 private:
-    void loadCatalog();
+    bool loadCatalog(const QString &language, Catalog &catalog);
     void loadUiStrings();
-    void loadUserData();
-    void saveUserData();
-    QString userDataPath() const;
-    QVariantList m_hexagrams;
-    QVariantList m_practices;
-    QVariantList m_journal;
-    QStringList m_favorites;
+    bool persist(const UserData &next);
+    UserDataStore m_store;
+    UserData m_data;
+    Catalog m_catalog;
     QVariantMap m_dailyHexagram;
     QVariantMap m_uiStrings;
-    QString m_language = "uk";
 };

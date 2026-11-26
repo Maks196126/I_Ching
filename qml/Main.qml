@@ -25,7 +25,7 @@ ApplicationWindow {
                 Label { text: appController.strings.appTitle; font.pixelSize: 19; font.bold: true }
                 Label { text: appController.strings.tagline; opacity: .65; font.pixelSize: 11 }
             }
-            ComboBox { model: ["UA", "EN"]; currentIndex: appController.language === "uk" ? 0 : 1; onActivated: appController.setLanguage(currentIndex === 0 ? "uk" : "en") }
+            ComboBox { model: ["UA", "EN"]; currentIndex: appController.language === "uk" ? 0 : 1; onActivated: { appController.setLanguage(currentIndex === 0 ? "uk" : "en"); currentIndex = Qt.binding(function() { return appController.language === "uk" ? 0 : 1 }) } }
             ToolButton { text: window.Material.theme === Material.Dark ? "☀" : "☾"; onClicked: window.Material.theme = window.Material.theme === Material.Dark ? Material.Light : Material.Dark }
         }
     }

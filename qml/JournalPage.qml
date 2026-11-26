@@ -15,7 +15,7 @@ Page {
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: appController.strings.localJson; opacity: .55; font.pixelSize: 11; Layout.fillWidth: true; wrapMode: Text.WordWrap }
-                Button { text: appController.strings.save; highlighted: true; enabled: entryText.text.trim().length > 0; onClicked: { appController.addJournalEntry(entryTitle.text, entryText.text, appController.dailyHexagram.id || ""); entryTitle.clear(); entryText.clear() } }
+                Button { text: appController.strings.save; highlighted: true; enabled: entryText.text.trim().length > 0; onClicked: { if (appController.addJournalEntry(entryTitle.text, entryText.text, appController.dailyHexagram.id || "")) { entryTitle.clear(); entryText.clear() } } }
             }
         }
         Label { text: appController.journal.length ? appController.strings.previousEntries : appController.strings.emptyJournal; font.bold: true; opacity: .75 }

@@ -1,0 +1,15 @@
+-rootPath
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching
+-cmake-output
+-output-file
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/.qt/qml_imports/innerway_conf.cmake
+-importPath
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build
+-importPath
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/InnerWay
+-importPath
+C:/Qt/6.12.1/mingw_64/qml
+-qrcFiles
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/.qt/rcc/qmake_InnerWay.qrc
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/.qt/rcc/innerway_raw_qml_0.qrc
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/.qt/rcc/innerway_data.qrc

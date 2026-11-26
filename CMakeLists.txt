@@ -6,7 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick QuickControls2)
 qt_standard_project_setup(REQUIRES 6.5)
 
-qt_add_executable(innerway src/main.cpp src/AppController.cpp src/AppController.h)
+qt_add_executable(innerway src/main.cpp src/AppController.cpp src/AppController.h
+    src/UserDataStore.cpp src/CatalogLoader.cpp)
 qt_add_qml_module(innerway
     URI InnerWay VERSION 1.0
     QML_FILES

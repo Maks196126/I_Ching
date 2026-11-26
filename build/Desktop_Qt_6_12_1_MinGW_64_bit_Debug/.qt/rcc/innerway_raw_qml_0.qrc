@@ -1,0 +1,13 @@
+<RCC>
+  <qresource prefix="/qt/qml/InnerWay/">
+    <file alias="qml/Main.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/Main.qml</file>
+    <file alias="qml/HomePage.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/HomePage.qml</file>
+    <file alias="qml/ChangesPage.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/ChangesPage.qml</file>
+    <file alias="qml/PracticesPage.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/PracticesPage.qml</file>
+    <file alias="qml/JournalPage.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/JournalPage.qml</file>
+    <file alias="qml/AboutPage.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/AboutPage.qml</file>
+    <file alias="qml/components/SectionCard.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/components/SectionCard.qml</file>
+    <file alias="qml/components/HexagramMark.qml">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/components/HexagramMark.qml</file>
+  </qresource>
+</RCC>
+

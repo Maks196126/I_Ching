@@ -9,16 +9,17 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 
-AppController::AppController(QObject *parent) : QObject(parent)
+AppController::AppController(QObject *parent) : QObject(parent), m_store(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/user_data.json")
 {
     loadUiStrings();
-    loadUserData();
-    loadCatalog();
+    const QString error = m_store.load(m_data);
+    if (!error.isEmpty()) emit storageError(strings().value(error).toString());
+    loadCatalog(m_data.language, m_catalog);
 }
 
 QVariantMap AppController::strings() const
 {
-    return m_uiStrings.value(m_language).toMap();
+    return m_uiStrings.value(m_data.language).toMap();
 }
 
 void AppController::loadUiStrings()
@@ -28,122 +29,80 @@ void AppController::loadUiStrings()
         m_uiStrings = QJsonDocument::fromJson(file.readAll()).object().toVariantMap();
 }
 
-void AppController::loadCatalog()
+bool AppController::loadCatalog(const QString &language, Catalog &catalog)
 {
-    QFile file(m_language == "en" ? ":/data/catalog_en.json" : ":/data/catalog.json");
-    if (!file.open(QIODevice::ReadOnly)) {
-        emit storageError(strings().value("catalogError").toString());
-        return;
-    }
-    QJsonParseError error;
-    const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &error);
-    if (error.error != QJsonParseError::NoError || !doc.isObject()) {
-        emit storageError(strings().value("catalogJsonError").toString() + ": " + error.errorString());
-        return;
-    }
-    m_hexagrams = doc.object().value("hexagrams").toArray().toVariantList();
-    for (QVariant &item : m_hexagrams) {
-        QVariantMap map = item.toMap();
-        if (!map.contains("name"))
-            map.insert("name", map.value("nameUk"));
-        item = map;
-    }
-    m_practices = doc.object().value("practices").toArray().toVariantList();
-    emit catalogChanged();
+    const QString error = CatalogLoader::load(language == "en" ? ":/data/catalog_en.json" : ":/data/catalog.json", catalog);
+    if (error.isEmpty()) return true;
+    emit storageError(strings().value(error).toString());
+    return false;
 }
 
-QString AppController::userDataPath() const
+bool AppController::persist(const UserData &next)
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    QDir().mkpath(dir);
-    return dir + QDir::separator() + "user_data.json";
-}
-
-void AppController::loadUserData()
-{
-    QFile file(userDataPath());
-    if (!file.exists()) return;
-    if (!file.open(QIODevice::ReadOnly)) {
-        emit storageError(strings().value("readError").toString());
-        return;
+    if (m_store.save(next)) {
+        m_data = next;
+        return true;
     }
-    QJsonParseError error;
-    const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &error);
-    if (error.error != QJsonParseError::NoError || !doc.isObject()) {
-        emit storageError(strings().value("userJsonError").toString() + ": " + error.errorString());
-        return;
-    }
-    m_journal = doc.object().value("journal").toArray().toVariantList();
-    const QString savedLanguage = doc.object().value("language").toString("uk");
-    if (savedLanguage == "uk" || savedLanguage == "en")
-        m_language = savedLanguage;
-    for (const QVariant &value : doc.object().value("favorites").toArray().toVariantList())
-        m_favorites.append(value.toString());
-}
-
-void AppController::saveUserData()
-{
-    QJsonObject root;
-    root.insert("schemaVersion", 1);
-    root.insert("journal", QJsonArray::fromVariantList(m_journal));
-    root.insert("favorites", QJsonArray::fromStringList(m_favorites));
-    root.insert("language", m_language);
-    QSaveFile file(userDataPath());
-    if (!file.open(QIODevice::WriteOnly) ||
-        file.write(QJsonDocument(root).toJson(QJsonDocument::Indented)) < 0 || !file.commit())
-        emit storageError(strings().value("saveError").toString());
+    emit storageError(strings().value("saveError").toString());
+    return false;
 }
 
 QVariantMap AppController::drawHexagram()
 {
-    if (m_hexagrams.isEmpty()) return {};
-    m_dailyHexagram = m_hexagrams.at(QRandomGenerator::global()->bounded(m_hexagrams.size())).toMap();
+    if (m_catalog.hexagrams.isEmpty()) return {};
+    m_dailyHexagram = m_catalog.hexagrams.at(QRandomGenerator::global()->bounded(m_catalog.hexagrams.size())).toMap();
     emit dailyHexagramChanged();
     return m_dailyHexagram;
 }
 
-bool AppController::isFavorite(const QString &id) const { return m_favorites.contains(id); }
+bool AppController::isFavorite(const QString &id) const { return m_data.favorites.contains(id); }
 
 void AppController::toggleFavorite(const QString &id)
 {
-    if (m_favorites.contains(id))
-        m_favorites.removeAll(id);
+    UserData next = m_data;
+    if (next.favorites.contains(id))
+        next.favorites.removeAll(id);
     else
-        m_favorites.append(id);
-    saveUserData();
+        next.favorites.append(id);
+    if (!persist(next)) return;
     emit favoritesChanged();
 }
 
-void AppController::addJournalEntry(const QString &title, const QString &text, const QString &hexagramId)
+bool AppController::addJournalEntry(const QString &title, const QString &text, const QString &hexagramId)
 {
-    if (text.trimmed().isEmpty()) return;
+    if (text.trimmed().isEmpty()) return false;
     QVariantMap entry{{"id", QString::number(QDateTime::currentMSecsSinceEpoch())},
                       {"createdAt", QDateTime::currentDateTime().toString(Qt::ISODate)},
                       {"title", title.trimmed().isEmpty() ? strings().value("defaultEntryTitle").toString() : title.trimmed()},
                       {"text", text.trimmed()}, {"hexagramId", hexagramId}};
-    m_journal.prepend(entry);
-    saveUserData();
+    UserData next = m_data;
+    next.journal.prepend(entry);
+    if (!persist(next)) return false;
     emit journalChanged();
+    return true;
 }
 
 void AppController::removeJournalEntry(int index)
 {
-    if (index < 0 || index >= m_journal.size()) return;
-    m_journal.removeAt(index);
-    saveUserData();
+    if (index < 0 || index >= m_data.journal.size()) return;
+    UserData next = m_data;
+    next.journal.removeAt(index);
+    if (!persist(next)) return;
     emit journalChanged();
 }
 
 void AppController::setLanguage(const QString &language)
 {
-    if ((language != "uk" && language != "en") || language == m_language)
+    if ((language != "uk" && language != "en") || language == m_data.language)
         return;
-    m_language = language;
-    m_hexagrams.clear();
-    m_practices.clear();
+    Catalog catalog;
+    if (!loadCatalog(language, catalog)) return;
+    UserData next = m_data;
+    next.language = language;
+    if (!persist(next)) return;
+    m_catalog = catalog;
     m_dailyHexagram.clear();
-    loadCatalog();
-    saveUserData();
+    emit catalogChanged();
     emit languageChanged();
     emit dailyHexagramChanged();
 }

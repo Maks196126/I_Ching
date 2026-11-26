@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="data/catalog.json">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/data/catalog.json</file>
+    <file alias="data/catalog_en.json">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/data/catalog_en.json</file>
+    <file alias="data/ui.json">C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/data/ui.json</file>
+  </qresource>
+</RCC>
+

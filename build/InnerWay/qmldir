@@ -1,0 +1,14 @@
+module InnerWay
+export 1.0
+typeinfo innerway.qmltypes
+prefer :/qt/qml/InnerWay/
+Main 1.0 qml/Main.qml
+HomePage 1.0 qml/HomePage.qml
+ChangesPage 1.0 qml/ChangesPage.qml
+PracticesPage 1.0 qml/PracticesPage.qml
+JournalPage 1.0 qml/JournalPage.qml
+AboutPage 1.0 qml/AboutPage.qml
+SectionCard 1.0 qml/components/SectionCard.qml
+HexagramMark 1.0 qml/components/HexagramMark.qml
+depends QtQuick
+

@@ -1,0 +1,63 @@
+{
+    "formatRevision": 1,
+    "modules": [
+        {
+            "moduleFiles": [
+                {
+                    "entries": [
+                        {
+                            "codegenResult": 0,
+                            "column": 27,
+                            "durationMicroseconds": 0,
+                            "functionName": "centerIn",
+                            "line": 11,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "solid",
+                            "line": 18,
+                            "message": "Cannot access value for name root"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 42,
+                            "durationMicroseconds": 0,
+                            "functionName": "width",
+                            "line": 19,
+                            "message": "Cannot load property solid from (component in C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/components/HexagramMark.qml)::parent with type QQuickItem."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 96,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 19,
+                            "message": "Cannot access value for name root"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 76,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 20,
+                            "message": "Cannot access value for name root"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 101,
+                            "durationMicroseconds": 0,
+                            "functionName": "visible",
+                            "line": 20,
+                            "message": "Cannot load property solid from (component in C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/components/HexagramMark.qml)::parent with type QQuickItem."
+                        }
+                    ],
+                    "filePath": "C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/qml/components/HexagramMark.qml"
+                }
+            ],
+            "moduleId": "InnerWay(innerway)"
+        }
+    ]
+}

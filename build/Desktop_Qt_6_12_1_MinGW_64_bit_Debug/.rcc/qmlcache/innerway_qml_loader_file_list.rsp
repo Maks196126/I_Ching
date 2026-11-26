@@ -1,0 +1,14 @@
+--resource
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/.qt/rcc/qmake_InnerWay.qrc
+--resource
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/.qt/rcc/innerway_raw_qml_0.qrc
+--resource
+C:/Users/HomeLaptop/Documents/CPP/MyProjects/GitHub/I_Ching/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/.qt/rcc/innerway_data.qrc
+/qt/qml/InnerWay/qml/Main.qml
+/qt/qml/InnerWay/qml/HomePage.qml
+/qt/qml/InnerWay/qml/ChangesPage.qml
+/qt/qml/InnerWay/qml/PracticesPage.qml
+/qt/qml/InnerWay/qml/JournalPage.qml
+/qt/qml/InnerWay/qml/AboutPage.qml
+/qt/qml/InnerWay/qml/components/SectionCard.qml
+/qt/qml/InnerWay/qml/components/HexagramMark.qml
